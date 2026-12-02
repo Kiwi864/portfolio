@@ -1,23 +1,14 @@
-// Single source of truth for the Design world.
-// Real projects pulled from Figma (Mimo-zadania). Images live in
-// src/assets/projects and are imported so Vite fingerprints them.
+// Jediný zdroj pravdy pre prácu na portfóliu.
+// Dizajnérske projekty ťahajú obrázky z Figmy; obrázky žijú v
+// src/assets/projects a sú importované, aby ich Vite odtlačkoval.
 
 import kiwiTickets from '../assets/projects/kiwi-tickets.png'
 import kiwiHome from '../assets/projects/kiwi-home.png'
 import kiwiPlace from '../assets/projects/kiwi-place.png'
 import kiwiLogin from '../assets/projects/kiwi-login.png'
 import kiwiPlanner from '../assets/projects/kiwi-planner.png'
-import kiwiLogo from '../assets/projects/kiwi-logo-single.png'
 import kiwiThumb from '../assets/projects/kiwi-thumb.webp'
 import kiwiBanner from '../assets/projects/kiwi-banner.webp'
-
-import moodifyIg from '../assets/projects/moodify-ig.webp'
-import moodifyThumb from '../assets/projects/moodify-thumb.webp'
-import moodifyBanner from '../assets/projects/moodify-banner.webp'
-import moodHappiness from '../assets/projects/moodify-happiness.png'
-import moodLove from '../assets/projects/moodify-love.png'
-import moodEnergy from '../assets/projects/moodify-energy.png'
-import moodDefault from '../assets/projects/moodify-default.png'
 
 import coffeeThumb from '../assets/projects/coffee-thumb.webp'
 import coffeePost1 from '../assets/projects/coffee-post1.webp'
@@ -28,181 +19,198 @@ import coffeeLinkedin from '../assets/projects/coffee-linkedin.webp'
 import motionSpace from '../assets/projects/motion-space.png'
 import motionStage from '../assets/projects/motion-stage.png'
 
-// Files in public/ aren't fingerprinted by Vite, so prefix the base URL
-// ('/' in dev, '/portfolio/' in the GitHub Pages build) manually.
+import murmurRecording from '../assets/projects/murmur-recording.webp'
+import murmurIdeas from '../assets/projects/murmur-ideas.webp'
+import murmurGraph from '../assets/projects/murmur-graph.webp'
+import murmurSearch from '../assets/projects/murmur-search.webp'
+import murmurCard from '../assets/projects/murmur-card.jpg'
+import medyumCard from '../assets/projects/medyum-card.jpg'
+import skyroHackathon from '../assets/projects/skyro-hackathon.jpg'
+import skyroGamejam from '../assets/projects/skyro-gamejam.jpg'
+import skyroDiplom from '../assets/projects/skyro-diplom.jpg'
+import skyroBanner from '../assets/projects/skyro-banner.jpg'
+
+// Súbory v public/ Vite neodtlačkuje, takže base URL ('/' v dev-e,
+// '/portfolio/' v GitHub Pages builde) pridávame ručne.
 const base = import.meta.env.BASE_URL
 
-
+// ── DIZAJN / PRODUKT ───────────────────────────────────────────────────
 export const designProjects = [
   {
-    slug: 'kiwitravels',
-    n: '01',
-    title: 'KiwiTravels',
-    kind: 'Travel app · UI/UX & branding',
-    year: '2025',
-    note: 'A flight-search and trip-planning app with a fresh green identity — from splash and onboarding to place pages and a ticket planner.',
-    tags: ['Product design', 'Branding', 'UI kit'],
-    cover: kiwiThumb,
-    heroCover: kiwiBanner,
-    tint: '#2f7d4f',
-
+    slug: 'skyro-staz',
+    title: 'Skyro — dizajnérska stáž',
+    kind: 'Dizajnérska stáž · social media vizuály',
+    year: '2026',
+    note: 'Dizajnérska stáž na Skyro — strednej škole pre AI a IT. Tvorím vizuály a príspevky pre Instagram školy: od konceptu cez layout až po finálnu grafiku.',
+    tags: ['Dizajn', 'Instagram', 'Social media', 'Branding'],
     summary:
-      'KiwiTravels turns "where should we go?" into a booked flight in a few taps. I designed the whole journey — brand, onboarding, discovery and the ticket flow — around a bright, optimistic green identity.',
-    role: 'Product designer & brand',
-    timeline: '2025 · concept project',
-    client: 'Self-initiated',
-    deliverables: ['Brand identity', 'UI kit', '8+ screens', 'Iconography'],
-    sections: [
+      'Dizajnérska stáž na Skyro — strednej škole pre AI a IT. Tvorím vizuály a príspevky pre Instagram školy: od konceptu cez layout až po finálnu grafiku.',
+    cover: skyroBanner,
+    tint: '#3b1f8a',
+    dark: true,
+    features: [
       {
-        heading: 'A brand that feels like a fresh start',
-        body: 'The mark pairs a sliced kiwi with a route pin — travel and growth in one glyph. The palette leans on a confident green that reads as "go": permission to book the trip. Type is friendly but tight, so the interface stays calm under a lot of content.',
+        img: skyroHackathon,
+        title: 'Hackathon — plagát',
+        body: 'Instagramový príspevok na odpromovanie hackathonu na škole Skyro, s témou: „Ako premeniť návštevníka appky na pravidelného používateľa?"',
       },
       {
-        heading: 'From search to boarding pass',
-        body: 'Home surfaces recommended and popular destinations; place pages answer the real questions — distance, travel time, ratings — beside a gallery; the planner assembles a ticket you can send. Every screen shares one bottom-nav and one visual rhythm.',
+        img: skyroDiplom,
+        title: 'Diplom — 1. miesto',
+        body: 'Šablóna diplomu pre víťazov hackathonu, v rovnakom vizuálnom jazyku ako plagát.',
       },
-    ],
-    gallery: [
-      { src: kiwiTickets, label: 'Flight results' },
-      { src: kiwiHome, label: 'Home — discovery' },
-      { src: kiwiPlace, label: 'Place page' },
-      { src: kiwiPlanner, label: 'Trip planner' },
-      { src: kiwiLogin, label: 'Sign in' },
-    ],
-    results: [
-      { value: '8+', label: 'screens' },
-      { value: '1', label: 'identity system' },
-      { value: '2025', label: 'concept build' },
+      {
+        img: skyroGamejam,
+        title: 'Príspevky s prácami študentov',
+        body: 'Séria príspevkov, v ktorej dizajnujem vizuály prezentujúce projekty našich študentov — od layoutu cez typografiu až po finálnu grafiku.',
+      },
     ],
   },
   {
-    slug: 'moodify',
-    n: '02',
-    title: 'Moodify',
-    kind: 'Wellness app · UI & design system',
-    year: '2025',
-    note: 'A mood-based music app with a dark, cinematic UI and a colour world for every emotion — plus the design system behind it.',
-    tags: ['Product design', 'Design system', 'Dark UI'],
-    cover: moodifyThumb,
-    heroCover: moodifyBanner,
-    tint: '#1b1e1b',
-
+    slug: 'murmur',
+    title: 'Murmur',
+    kind: 'Mobilná appka · hlasové poznámky s AI',
+    year: '2026',
+    note: 'Appka na poznámky, ktorá je vlastne len hlasový diktafón — povieš, čo máš v hlave, a AI zvyšok usporiada. Spoluzaložený produkt v oryks.',
+    tags: ['Produkt', 'Mobilná appka', 'AI', 'Spoluzakladateľ'],
+    // pozadie dlaždice: červená karta s Dotom a Notes screenom
+    cover: murmurCard,
+    coverPos: '70% 50%', // drž vpravo — Dot a telefón
+    tint: '#d8342a',
+    dark: true,
+    phone: true,
     summary:
-      'Moodify plays to how you feel. Each emotion — love, anger, energy, sadness, happiness — gets its own colour world over a calm, dark base. I designed the screens and the system that keeps them consistent.',
-    role: 'Product designer',
-    timeline: '2025 · concept project',
-    client: 'Self-initiated',
-    deliverables: ['Design system', 'Emotion palettes', '7 screens', 'Custom iconography'],
-    sections: [
+      'Murmur je appka na poznámky, ktorá je vlastne len hlasový diktafón: ťukneš na Dot, povieš, čo máš v hlave, a AI zvyšok usporiada. Reč sa prepisuje priamo v telefóne cez whisper.cpp, po slovensky aj anglicky.',
+    features: [
       {
-        heading: 'A palette per feeling',
-        body: 'One dark, low-glare base carries the app. Each mood then introduces a single saturated accent, so the whole interface re-skins by emotion without a single screen being redrawn. The system does the work; the moods just swap tokens.',
+        img: murmurRecording,
+        title: 'Povedz to',
+        body: 'Ťukni na Dot alebo ho podrž a hovor — po slovensky, anglicky alebo namiešane. Dot počúva a prikyvuje tvojmu hlasu, nahráva aj so zhasnutou obrazovkou. Reč sa prepíše na text priamo v telefóne, cez whisper.cpp.',
       },
       {
-        heading: 'Quiet by default',
-        body: 'Near-black surfaces, generous spacing and soft, humanist type keep attention on how you feel — not on chrome. Premium features and stats sit in a calm sheet that slides up over the mood, never interrupting it.',
+        img: murmurIdeas,
+        title: 'Poznámka, nie nahrávka',
+        body: 'Jazykový model dá každej nahrávke názov, krátke zhrnutie a tagy a vytiahne úlohy: len to, čo si povedal, že treba spraviť — nie každý nápad, čo spomenieš.',
+      },
+      {
+        img: murmurGraph,
+        title: 'Zaradené za teba',
+        body: 'Každý nápad padne do projektu — existujúceho alebo nového, ktorý model pomenuje — a prepojí sa s podobnými nápadmi jednou vetou prečo. V grafe sú projekty veľké uzly s nápadmi okolo.',
+      },
+      {
+        img: murmurSearch,
+        title: 'Otvorené otázky',
+        body: 'Murmur si všimne otázky, ktoré si v poznámkach nechal otvorené — veci, nad ktorými si rozmýšľal, ale nedoriešil — a drží ti ich na očiach, aby sa nestratili.',
       },
     ],
-    gallery: [
-      { src: moodifyIg, label: 'Campaign post' },
-      { src: moodHappiness, label: 'Happiness' },
-      { src: moodLove, label: 'Love' },
-      { src: moodEnergy, label: 'Energy' },
-      { src: moodDefault, label: 'Home — how do you feel?' },
-    ],
-    results: [
-      { value: '6', label: 'mood worlds' },
-      { value: '1', label: 'token system' },
-      { value: '7', label: 'screens' },
+  },
+  {
+    slug: 'kiwitravels',
+    title: 'KiwiTravels',
+    kind: 'Cestovateľská appka · UI/UX a branding',
+    year: '2025',
+    note: 'Appka na hľadanie letov a plánovanie výletov so sviežou zelenou identitou — od splash-u cez stránky miest až po plánovač lístkov.',
+    tags: ['Produktový dizajn', 'Branding', 'UI kit'],
+    cover: kiwiThumb,
+    heroCover: kiwiBanner,
+    tint: '#2f7d4f',
+    summary:
+      'KiwiTravels mení „kam by sme mali ísť?" na kúpený let v pár ťukoch. Navrhol som celú cestu — značku, onboarding, objavovanie aj kúpu lístka — okolo jasnej, optimistickej zelenej identity.',
+    phone: true,
+    features: [
+      {
+        img: kiwiHome,
+        title: 'Od hľadania po palubný lístok',
+        body: 'Domov ukazuje odporúčané a populárne destinácie, stránky miest odpovedajú na reálne otázky — vzdialenosť, čas cesty, hodnotenia — a plánovač poskladá lístok, ktorý pošleš ďalej. Každá obrazovka zdieľa jednu spodnú navigáciu a jeden vizuálny rytmus.',
+      },
+      {
+        img: kiwiPlace,
+        title: 'Svieža zelená identita',
+        body: 'Značka spája rozkrojené kiwi s pinom na mape — cestovanie a rast v jednom glyfe. Paleta stojí na sebavedomej zelenej, ktorá znamená „choď": dovolenie kúpiť ten výlet.',
+      },
+      {
+        img: kiwiPlanner,
+        title: 'Plánovač výletu',
+        body: 'Priateľský, ale tesný typ drží rozhranie pokojné aj pri množstve obsahu — od výsledkov letov cez prihlásenie až po hotový lístok.',
+      },
     ],
   },
   {
     slug: 'coffee-good',
-    n: '03',
     title: 'Coffee Good',
-    kind: 'Advertising & social design',
+    kind: 'Reklama a sociálne siete',
     year: '2024',
-    note: 'A coffee-brand campaign — Instagram posts, a story and a LinkedIn cover built on a single warm, photoreal key visual.',
-    tags: ['Campaign', 'Social', 'Art direction'],
+    note: 'Kampaň pre kávovú značku — Instagram príspevky, story a LinkedIn cover postavené na jednom teplom, fotorealistickom kľúčovom vizuáli.',
+    tags: ['Kampaň', 'Social', 'Art direction'],
     cover: coffeeThumb,
     heroCover: coffeeLinkedin,
     tint: '#6f4a2f',
-
     summary:
-      'A social campaign for a coffee brand around the line "Good Coffee. Good Mood." One photoreal key visual — cup, beans and fresh leaves on warm wood — adapted across every social format.',
-    role: 'Graphic & campaign designer',
-    timeline: '2024',
-    client: 'Coffee Good (concept)',
-    deliverables: ['Key visual', 'Instagram posts', 'Instagram story', 'LinkedIn cover'],
-    sections: [
+      'Sociálna kampaň pre kávovú značku okolo linky „Good Coffee. Good Mood." Jeden fotorealistický kľúčový vizuál — šálka, zrnká a čerstvé listy na teplom dreve — prispôsobený do každého formátu.',
+    features: [
       {
-        heading: 'One key visual, every format',
-        body: 'The hero composite — latte, scattered beans, backlit leaves and rising steam — was built once, then re-staged for the square feed, the vertical story and the wide LinkedIn banner. The focal cup survives every crop.',
+        img: coffeePost1,
+        title: 'Jeden kľúčový vizuál, každý formát',
+        body: 'Hero kompozícia — latte, rozsypané zrnká, presvietené listy a stúpajúca para — bola postavená raz a potom nasadená do štvorcového feedu, vertikálnej story aj širokého LinkedIn banneru. Fokusová šálka prežije každý orez.',
       },
       {
-        heading: 'Warmth you can taste',
-        body: 'A palette of roasted browns and cream, a hand-script display, and shallow depth-of-field sell the mood before a word is read. The tagline sits on the wood grain like it was branded there.',
+        img: coffeeStory,
+        title: 'Teplo, ktoré cítiš',
+        body: 'Paleta pražených hnedých a smotanovej, ručný skript a plytká hĺbka ostrosti predajú náladu skôr, než si prečítaš slovo. Tagline sedí na dreve, akoby tam bol vypálený.',
       },
-    ],
-    gallery: [
-      { src: coffeePost1, label: 'Instagram post' },
-      { src: coffeePost3, label: 'Instagram post — variant' },
-      { src: coffeeStory, label: 'Instagram story' },
-      { src: coffeeLinkedin, label: 'LinkedIn cover' },
-    ],
-    results: [
-      { value: '5', label: 'assets' },
-      { value: '3', label: 'formats' },
-      { value: '1', label: 'key visual' },
     ],
   },
   {
     slug: 'motion-graphics',
-    n: '04',
     title: 'Motion Graphics',
-    kind: 'Motion & scene design',
+    kind: 'Motion a dizajn scén',
     year: '2024',
-    note: 'Cinematic background scenes for short-form video — an orbital sunrise and a warm product stage, built to loop.',
-    tags: ['Motion', 'Compositing', 'Scene design'],
+    note: 'Filmové pozadia pre krátke videá — orbitálny východ slnka a teplá produktová scéna, postavené na nekonečné opakovanie.',
+    tags: ['Motion', 'Kompozícia', 'Dizajn scén'],
     cover: motionSpace,
     coverVideo: `${base}videos/motion-space.mp4`,
     tint: '#10131f',
     motion: true,
-
     summary:
-      'Two cinematic scenes designed as canvases for short-form motion: an orbital sunrise over Earth and a warm, arch-lit product stage. Built to loop and to sit behind type or a product.',
-    role: 'Motion & scene designer',
-    timeline: '2024',
-    client: 'Self-initiated',
-    deliverables: ['2 looping scenes', 'Lighting & composition', 'Reel / story exports'],
-    sections: [
+      'Dve filmové scény ako plátno pre krátke video: orbitálny východ slnka nad Zemou a teplá, oblúkom nasvietená produktová scéna. Postavené na loop a na to, aby pod nimi čitateľne sedel text alebo produkt.',
+    features: [
       {
-        heading: 'Scenes, not stills',
-        body: 'Each frame is staged for movement. The sunrise is timed to crest as light rakes the horizon; the product stage waits, lit and empty, for something to drop into frame. They are backdrops with intent.',
+        img: motionSpace,
+        video: `${base}videos/motion-space.mp4`,
+        title: 'Scény, nie statické zábery',
+        body: 'Každý záber je naaranžovaný na pohyb. Východ slnka je načasovaný tak, aby svetlo preťalo horizont; produktová scéna čaká nasvietená a prázdna, kým do záberu niečo spadne.',
       },
       {
-        heading: 'Lighting does the work',
-        body: 'A single warm key on the wooden stage, a hard rim on the planet — depth and mood come from light, not clutter. Both scenes are graded to leave room for white type and a product to read clearly on top.',
+        img: motionStage,
+        video: `${base}videos/motion-stage.mp4`,
+        title: 'Svetlo robí robotu',
+        body: 'Jeden teplý kľúč na drevenej scéne, tvrdý rim na planéte — hĺbka a nálada prichádzajú zo svetla, nie z neporiadku. Obe scény sú zgradované tak, aby na nich čitateľne sedel biely text a produkt.',
       },
-    ],
-    gallery: [
-      { src: motionSpace, video: `${base}videos/motion-space.mp4`, label: 'Orbital sunrise' },
-      { src: motionStage, video: `${base}videos/motion-stage.mp4`, label: 'Product stage' },
-    ],
-    results: [
-      { value: '2', label: 'scenes' },
-      { value: '∞', label: 'loop-ready' },
-      { value: '9:16', label: '& 4:5 exports' },
     ],
   },
 ]
 
-export function getDesignProject(slug) {
-  return designProjects.find((p) => p.slug === slug)
-}
-
-export function getAdjacent(slug) {
-  const i = designProjects.findIndex((p) => p.slug === slug)
-  if (i === -1) return { next: null }
-  return { next: designProjects[(i + 1) % designProjects.length] }
-}
+// ── KÓD / FRONTEND ─────────────────────────────────────────────────────
+export const frontendProjects = [
+  {
+    slug: 'medium',
+    title: 'Medium — rekreácia',
+    year: '2026',
+    url: 'https://medium.oryks.org',
+    note: 'Kompletná rekreácia Medium.com — čítanie aj písanie článkov, feedy a stránkovanie — ručne postavená vo vanilla JavaScripte, HTML a CSS, bez frameworku. Pridáva vlastný AI generátor obrázkov, takže autori tvoria grafiku k článku priamo v editore. Pol roka práce; projekt získal ocenenie za najlepší projekt.',
+    stack: ['JavaScript', 'HTML', 'CSS', 'AI image API'],
+    metric: 'live · medium.oryks.org',
+    cover: medyumCard,
+    coverPos: '50% 22%', // drž hore — Medium wordmark
+    coverLight: true, // krémová karta → čierny text
+  },
+  {
+    slug: 'kocky',
+    title: 'Kocky — kocková hra',
+    year: '2026',
+    url: 'https://kocky.oryks.org',
+    note: 'Online verzia kockovej hry Farkle z Kingdom Come: Deliverance II. Verejné aj súkromné multiplayer lobby, nastaviteľné stávky a mechanika hoď / nechaj / ulož, zabalené do stredovekej krčmovej témy.',
+    stack: ['TypeScript', 'Node.js', 'HTML', 'CSS'],
+    metric: 'live · kocky.oryks.org',
+  },
+]

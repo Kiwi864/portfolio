@@ -1,16 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Landing from './views/Landing.vue'
-import Frontend from './views/Frontend.vue'
-import Design from './views/Design.vue'
-import DesignProject from './views/DesignProject.vue'
-import About from './views/About.vue'
+import Home from './views/Home.vue'
 
 const routes = [
-  { path: '/', name: 'landing', component: Landing },
-  { path: '/frontend', name: 'frontend', component: Frontend },
-  { path: '/design', name: 'design', component: Design },
-  { path: '/design/:slug', name: 'design-project', component: DesignProject },
-  { path: '/about', name: 'about', component: About },
+  { path: '/', name: 'home', component: Home },
+  { path: '/murmur', name: 'murmur', component: () => import('./views/MurmurCase.vue') },
 ]
 
 const router = createRouter({
@@ -18,7 +11,7 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (to.hash) {
-      return { el: to.hash, top: 24, behavior: 'smooth' }
+      return { el: to.hash, top: 72, behavior: 'smooth' }
     }
     if (savedPosition) return savedPosition
     return { top: 0 }
